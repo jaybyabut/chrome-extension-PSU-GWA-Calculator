@@ -9,34 +9,67 @@
 </head>
 
 <body>
-    <header>
-        <h3 id="gradeHeader">My Grades</h3>
-        <select id="themeSelect" aria-label="Select Theme">
-            <option value="minimal">Minimalism</option>
-            <option value="macos">macOS</option>
-            <option value="terminal">Retro Terminal</option>
-            <option value="brutalism">Neo-Brutalism</option>
-        </select>
-    </header>
+    <main id="mainView">
+        <header>
+            <h3 id="gradeHeader">My Grades</h3>
+        </header>
 
-    <div class="card">
-        <div id="noDataMessage"
-            style="display: none; padding: 2rem 1rem; text-align: center; color: hsl(var(--muted-foreground));">
-            No data found. Please navigate to the grades section in the portal and refresh the grades page.
+        <div class="card">
+            <div id="noDataMessage" hidden>
+                No data found. Please navigate to the grades section in the portal and refresh the grades page.
+            </div>
+            <table id="gradeTable">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Units</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
         </div>
-        <table id="gradeTable">
-            <thead>
-                <tr>
-                    <th>Subject</th>
-                    <th>Units</th>
-                    <th>Grade</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- // -->
-            </tbody>
-        </table>
-    </div>
+
+        <p id="mainGwa" class="gwa-display" aria-live="polite">GWA: N/A</p>
+
+        <button id="cumulativeButton" class="secondary-button" type="button">
+            <span aria-hidden="true">↗</span> Cumulative GWA
+        </button>
+    </main>
+
+    <main id="cumulativeView" class="page-view" hidden>
+        <header class="page-header">
+            <button id="backButton" class="back-button" type="button" aria-label="Back to current grades">
+                <span aria-hidden="true">←</span> Back
+            </button>
+            <h3>Cumulative Grades</h3>
+        </header>
+
+        <div id="yearButtons" class="year-buttons" role="tablist" aria-label="Choose school year"></div>
+
+        <p class="history-note">
+            Open each current semester in the portal once so the extension can record all responses. For subjects without grades, enter an expected grade below to calculate a potential cumulative GWA.
+        </p>
+
+        <div class="card cumulative-card">
+            <div id="cumulativeNoDataMessage" class="empty-state" hidden>
+                No grade history is available yet.
+            </div>
+            <table id="cumulativeGradeTable">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Units</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <p id="yearGwa" class="gwa-display" aria-live="polite">Year Cumulative GWA: N/A</p>
+        <p id="cumulativeGwa" class="gwa-display" aria-live="polite">Overall Cumulative GWA: N/A</p>
+    </main>
 
     <script src="popup.js"></script>
 </body>
